@@ -10,10 +10,10 @@ output:
 params: 
     #don't change these
     user: !r Sys.getenv("LOGNAME")
-    data_path: "/oscar/data/tkartzin/projects"
+    data_path: "/mnt/c/Users/saman/OneDrive/Documents/VT/Rogers_Lab/Bioinformatics"
   
     #do change params below this line as needed
-    project_code: "test"
+    project_code: "avian_fecal"
     
     ##cutadapt params
     primer_mismatch: 3
@@ -122,9 +122,11 @@ done
 ```
 
 ```{bash}
-conda init bash
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/cutadaptenv
+conda init bash
+# source activate /users/${user}/.conda/envs/cutadaptenv  
+# Restore line above when running on cluster
+source activate /home/sam/miniconda3/envs/cutadaptenv
 cd ./renamed_data
 
 for sample in $(cat sampleNames)
@@ -141,7 +143,8 @@ Now look at what fraction of reads were retained in each sample (column 2) and w
 
 ```{bash}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/cutadaptenv
+# source activate /users/${user}/.conda/envs/cutadaptenv
+source activate /home/sam/miniconda3/envs/cutadaptenv
 
 paste ./renamed_data/sampleNames <(grep "passing" ./results/cutadapt_primer_trimming_stats.txt | cut -f3 -d "(" | tr -d ")") <(grep "filtered" ./results/cutadapt_primer_trimming_stats.txt | cut -f3 -d "(" | tr -d ")") | column -t
 ```

@@ -11,11 +11,11 @@ params:
   #don't change these
   datetime: !r (format(Sys.time(), '%Y%m%dT%H:%M:%SZ'))
   user: !r Sys.getenv('LOGNAME')
-  data_path: "/oscar/data/tkartzin/projects"
+  data_path: "/mnt/c/Users/saman/OneDrive/Documents/VT/Rogers_Lab/Bioinformatics"
   
   #do change params below this line as needed
-  sample_sheet: "sample_sheet.xlsx"
-  project_code: "test"
+  sample_sheet: "sample_sheet_avian_fecal.xlsx"
+  project_code: "avian_fecal"
 ---
 
 ### Environment Setup
