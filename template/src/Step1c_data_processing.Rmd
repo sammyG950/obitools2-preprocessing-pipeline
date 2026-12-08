@@ -10,12 +10,12 @@ output:
 params:
     #don't change these
     user: !r Sys.getenv("LOGNAME")
-    data_path: "/oscar/data/tkartzin/projects"
+    data_path: "/projects/ebl_metabarcoding"
     todaydate: !r (format(Sys.Date(), "%Y%m%d"))
   
     #do change params below this line as needed
-    project_code: "test"
-    sequencing_date: "20221013" # edit this date to match the sequencing date of the run you are working on (i.e. date should match directory label)
+    project_code: "avian_fecal"
+    sequencing_date: "20260617" # edit this date to match the sequencing date of the run you are working on (i.e. date should match directory label)
     matching_score: 40 # --score-min in illuminapairedend
 ---
 ```{r include=FALSE}
@@ -47,7 +47,7 @@ fi
 ```{bash}
 #Recover full sequence reads from forward and reverse partial reads using illuminapairedend command in obitools
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 cd ./results
 
 for sample in $(cat ../renamed_data/sampleNames)
@@ -63,7 +63,7 @@ done | column -t
 #### Filter out unaligned reads
 ```{bash}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 cd ./results
 
 for sample in $(cat ../renamed_data/sampleNames)
@@ -76,7 +76,7 @@ done
 #### Add sample names to each file
 ```{bash}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 cd ./results
 
 for sample in $(cat ../renamed_data/sampleNames)
@@ -96,7 +96,7 @@ mv *_id.fastq ./id_data
 
 ```{bash}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 cd ./results/id_data
 
 obistat -c sample *_id.fastq --without-progress-bar | column -t | tee -a ${sequencing_date}_step1c_sample_readcount.txt
@@ -105,7 +105,7 @@ obistat -c sample *_id.fastq --without-progress-bar | column -t | tee -a ${seque
 #### Combine remaining sequences into one FASTA and dereplicate
 ```{bash quiet=TRUE}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 cd ./results/id_data
 
 obiuniq -m sample *_id.fastq --without-progress-bar > all.uniq.fasta
@@ -119,7 +119,7 @@ echo $total_sequences
 #### Filter results to just `count` and `merged_sample` attributes in FASTA headers
 ```{bash}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 cd ./results/id_data
 
 obiannotate -k count -k merged_sample all.uniq.fasta > $$ ; mv $$ all.uniq.fasta
@@ -128,7 +128,7 @@ obiannotate -k count -k merged_sample all.uniq.fasta > $$ ; mv $$ all.uniq.fasta
 #### Inspect the `count` attribute
 ```{bash}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 cd ./results/id_data
 
 # get the counting statistics on the ‘count’ attribute
@@ -138,7 +138,7 @@ obistat -c count all.uniq.fasta --without-progress-bar | sort -nk1 | head -20 | 
 #### Create a tabulated file for counts per sequence read
 ```{bash}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 cd ./results/id_data
 
 obitab -o all.uniq.fasta > all.uniq.tab
@@ -203,7 +203,7 @@ Copy over your results folder and the Steps 1b and 1c notebooks to the shared la
 *Note: Save this notebook first so any results are recorded before copying.*
 ```{bash}
 source ~/.bash_profile
-source activate /users/${user}/.conda/envs/obitools-env
+source activate /home/${user}/.conda/envs/obitools-env
 
 destination=${data_path}/${project_code}/${mapped_folder}/${DIR}/${analysis_date}_${user}
 mkdir -p ${destination}
